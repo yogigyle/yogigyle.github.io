@@ -12,18 +12,23 @@
 <!-- Menu -->
 <nav id="menu">
 	<ul class="links">
-        {% for page in site.pages %}
-		    {% if page.layout == "home" %}
-		        <li><a href="{{ "/" | relative_url }}">{{ page.title }}</a></li>		<!-- [Aviram] Removed a backslash (/) after "...absolute_url }}/"-->
-	    	{% endif %}
+		{% assign about_page = site.html_pages | where: "path", "_pages/about.md" | first %}
+		<li><a href="{{ '/' | relative_url }}">Home</a></li>
+		<li><a href="{{ about_page.url | relative_url }}">About Me</a></li>
+		<li><a href="https://privates.yogigyle.com/" target="_blank" rel="noopener">Practice With Me</a></li>
+		<li class="retreats">
+			<button type="button" aria-expanded="false" aria-controls="retreat-destinations">Retreats</button>
+			<ul id="retreat-destinations" hidden>
+				<li><a href="https://unity-yoga-retreat.com/" target="_blank" rel="noopener">Israel</a></li>
+				<li><a href="https://return-to-roots.com/" target="_blank" rel="noopener">Portugal</a></li>
+				<li><a href="https://stillsaltyescape.com/wildyogaretreat/" target="_blank" rel="noopener">Nicaragua</a></li>
+			</ul>
+		</li>
+		{% assign menu_paths = "_pages/elements.md,_pages/portfolio.md,_pages/testimonials.md" | split: "," %}
+		{% for menu_path in menu_paths %}
+			{% assign menu_page = site.html_pages | where: "path", menu_path | first %}
+			<li><a href="{{ menu_page.url | relative_url }}">{{ menu_page.title }}</a></li>
 		{% endfor %}
-		{% for page in site.html_pages %}
-		    {% if page.layout != "home" and page.nav-menu == true %}
-		        <li><a href="{{ page.url | relative_url }}">{{ page.title }}</a></li>
-		    {% endif %}
-		{% endfor %}
-		<!-- [Aviram] Added a link to the Unity Yoga Retreats website -->
-		<li><a href="https://return-to-roots.com/" target="_blank">Retreats</a></li>
 	</ul>
 	<!-- Menu action buttons removed by Aviram 2020-06-27 -->
 	<!-- <ul class="actions vertical">

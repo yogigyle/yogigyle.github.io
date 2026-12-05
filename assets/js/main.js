@@ -252,6 +252,31 @@
 
 			$menu.wrapInner('<div class="inner"></div>');
 			$menuInner = $menu.children('.inner');
+			var $retreats = $menuInner.find('.retreats'),
+				$retreatsButton = $retreats.children('button'),
+				$retreatsList = $retreats.children('ul');
+
+			function setRetreatsExpanded(expanded, animate) {
+				$retreatsButton.attr('aria-expanded', String(expanded));
+				$retreatsList.attr('inert', expanded ? null : '');
+
+				if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					$retreatsList.stop(true, true).css('display', '').prop('hidden', !expanded);
+				} else if (expanded) {
+					if ($retreatsList.prop('hidden'))
+						$retreatsList.hide().prop('hidden', false);
+					$retreatsList.stop(true).slideDown(250);
+				} else {
+					$retreatsList.stop(true).slideUp(250, function() {
+						$(this).prop('hidden', true).css('display', '');
+					});
+				}
+			}
+
+			$retreatsButton.on('click', function() {
+				setRetreatsExpanded($retreatsButton.attr('aria-expanded') === 'false', true);
+			});
+
 			$menu._locked = false;
 
 			$menu._lock = function() {
@@ -285,8 +310,11 @@
 
 			$menu._toggle = function() {
 
-				if ($menu._lock())
+				if ($menu._lock()) {
+					if (!$body.hasClass('is-menu-visible'))
+						setRetreatsExpanded(false);
 					$body.toggleClass('is-menu-visible');
+				}
 
 			};
 
