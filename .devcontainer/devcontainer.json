@@ -1,0 +1,36 @@
+{
+  "name": "Yogigyle - Jekyll",
+  "image": "mcr.microsoft.com/devcontainers/jekyll:2-bullseye",
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=${localEnv:HOME}/.config/devcontainer-ssh/yogigyle,target=/opt/github-ssh,type=bind,readonly"
+  ],
+  "onCreateCommand": "sudo chown -R $(id -u):$(id -g) /usr/local/bundle && git config --global --add safe.directory ${containerWorkspaceFolder} && install -d -m 700 ~/.ssh && install -m 600 /opt/github-ssh/config ~/.ssh/config",
+  "forwardPorts": [4001, 35730],
+  "portsAttributes": {
+    "4001": {
+      "label": "Yogigyle Website",
+      "onAutoForward": "notify",
+      "requireLocalPort": true
+    },
+    "35730": {
+      "label": "Jekyll Live Reload",
+      "onAutoForward": "silent",
+      "requireLocalPort": true
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      },
+      "extensions": [
+        "killalau.vscode-liquid-snippets",
+        "EditorConfig.EditorConfig",
+        "esbenp.prettier-vscode",
+        "yzhang.markdown-all-in-one",
+        "mhutchie.git-graph"
+      ]
+    }
+  }
+}
