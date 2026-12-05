@@ -1,7 +1,5 @@
-@import 'libs/vars';
-@import 'libs/functions';
-@import 'libs/mixins';
-@import 'libs/skel';
+@use "libs/functions";
+@use "libs/mixins";
 
 /*
 	Forty by HTML5 UP
@@ -59,7 +57,7 @@
 		}
 
 		article {
-			@include padding(8em, 4em);
+			@include mixins.padding(8em, 4em);
 			float: left;
 			height: auto;
 			max-height: none;
@@ -86,7 +84,7 @@
 /* Banner */
 
 	#banner {
-		@include padding(6em, 0, (1em, 0, 0, 0));
+		@include mixins.padding(6em, 0, (1em, 0, 0, 0));
 		background-attachment: scroll;
 		height: auto;
 		max-height: none;
@@ -98,7 +96,7 @@
 
 				> * {
 					margin-left: 0;
-					margin: 0 0 _size(element-margin) 0;
+					margin: 0 0 functions.size(element-margin) 0;
 				}
 			}
 		}

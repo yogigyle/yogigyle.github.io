@@ -2,10 +2,10 @@
 ---
 // [AVIRAM 2021-05-17] Triple dashed lines are required for Jekyll - this is "Front Matter" section
 
-@import 'libs/vars';
-@import 'libs/functions';
-@import 'libs/mixins';
-@import 'libs/skel';
+@use "sass:meta";
+
+@use "libs/skel";
+
 @import 'font-awesome.min.css';
 @import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300italic,600,600italic');
 
@@ -15,7 +15,7 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
 
-	@include skel-breakpoints((
+	@include skel.skel-breakpoints((
 		xlarge: '(max-width: 1680px)',
 		large: '(max-width: 1280px)',
 		medium: '(max-width: 980px)',
@@ -24,7 +24,7 @@
 		xxsmall: '(max-width: 360px)'
 	));
 
-	@include skel-layout((
+	@include skel.skel-layout((
 		reset: 'full',
 		boxModel: 'border',
 		grid: ( gutters: 2em ),
@@ -38,49 +38,35 @@
 		)
 	));
 
-	@mixin inner {
-		> .inner {
-			@include padding(4em, 0);
-			margin: 0 auto;
-			max-width: _size(inner);
-			width: calc(100% - 6em);
-
-			@include breakpoint(small) {
-				@include padding(3em, 0);
-				width: calc(100% - 3em);
-			}
-		}
-	}
-
 // Base.
 
-	@import 'base/page';
-	@import 'base/typography';
+	@include meta.load-css("base/page");
+	@include meta.load-css("base/typography");
 
 // Component.
 
-	@import 'components/section';
-	@import 'components/form';
-	@import 'components/box';
-	@import 'components/icon';
-	@import 'components/image';
-	@import 'components/list';
-	@import 'components/table';
-	@import 'components/button';
-	@import 'components/tiles';
-	@import 'components/contact-method';
-	@import 'components/spotlights';
-	@import 'components/spotlights2'; // [Aviram's addition]
-	@import 'components/comment-styles'; // [Aviram's addition]
-	@import 'components/image-modal'; // [Aviram's addition]
+	@include meta.load-css("components/section");
+	@include meta.load-css("components/form");
+	@include meta.load-css("components/box");
+	@include meta.load-css("components/icon");
+	@include meta.load-css("components/image");
+	@include meta.load-css("components/list");
+	@include meta.load-css("components/table");
+	@include meta.load-css("components/button");
+	@include meta.load-css("components/tiles");
+	@include meta.load-css("components/contact-method");
+	@include meta.load-css("components/spotlights");
+	@include meta.load-css("components/spotlights2"); // [Aviram's addition]
+	@include meta.load-css("components/comment-styles"); // [Aviram's addition]
+	@include meta.load-css("components/image-modal"); // [Aviram's addition]
 
 // Layout.
 
-	@import 'layout/header';
-	@import 'layout/banner';
-	@import 'layout/main';
-	@import 'layout/contact';
-	@import 'layout/footer';
-	@import 'layout/wrapper';
-	@import 'layout/menu';
+	@include meta.load-css("layout/header");
+	@include meta.load-css("layout/banner");
+	@include meta.load-css("layout/main");
+	@include meta.load-css("layout/contact");
+	@include meta.load-css("layout/footer");
+	@include meta.load-css("layout/wrapper");
+	@include meta.load-css("layout/menu");
 	

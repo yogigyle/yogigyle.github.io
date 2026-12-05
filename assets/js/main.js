@@ -277,45 +277,14 @@
 				setRetreatsExpanded($retreatsButton.attr('aria-expanded') === 'false', true);
 			});
 
-			$menu._locked = false;
-
-			$menu._lock = function() {
-
-				if ($menu._locked)
-					return false;
-
-				$menu._locked = true;
-
-				window.setTimeout(function() {
-					$menu._locked = false;
-				}, 350);
-
-				return true;
-
-			};
-
-			$menu._show = function() {
-
-				if ($menu._lock())
-					$body.addClass('is-menu-visible');
-
-			};
-
 			$menu._hide = function() {
-
-				if ($menu._lock())
-					$body.removeClass('is-menu-visible');
-
+				$body.removeClass('is-menu-visible');
 			};
 
 			$menu._toggle = function() {
-
-				if ($menu._lock()) {
-					if (!$body.hasClass('is-menu-visible'))
-						setRetreatsExpanded(false);
-					$body.toggleClass('is-menu-visible');
-				}
-
+				if (!$body.hasClass('is-menu-visible'))
+					setRetreatsExpanded(false);
+				$body.toggleClass('is-menu-visible');
 			};
 
 			$menuInner
@@ -346,7 +315,7 @@
 					event.stopPropagation();
 					event.preventDefault();
 
-					$body.removeClass('is-menu-visible');
+					$menu._hide();
 
 				})
 				.append('<a class="close" href="#menu">Close</a>');

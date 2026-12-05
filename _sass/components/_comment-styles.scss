@@ -1,3 +1,6 @@
+@use "../libs/functions";
+@use "../libs/skel";
+
   
 // comment styles from
 // https://github.com/willymcallister/willymcallister.github.io/blob/fbc7f396fbe80186b1abc63e436ec509190c1b3a/assets/main.scss
@@ -9,7 +12,7 @@ input, select, textarea, label, button {
 //    @extend body;
     // font: $base-font-weight #{$base-font-size}/#{$base-line-height} $base-font-family;
     // color: $text-color;
-    // background-color: _palette(bg-alt);
+    // background-color: functions.palette(bg-alt);
     -webkit-text-size-adjust: 100%;
     -webkit-font-feature-settings: "kern" 1;
         -moz-font-feature-settings: "kern" 1;
@@ -62,11 +65,11 @@ textarea {
     padding: 0px 0px 14px 0px;
 }
 .comment__author {
-    color: _palette(highlight);
+    color: functions.palette(highlight);
     font-size: 120%;
 }
 .comment__date {
-    color: _palette(fg-light);
+    color: functions.palette(fg-light);
     font-weight: normal;
     font-size: 80%;
 }
@@ -76,7 +79,7 @@ textarea {
 }
 .comment__meta {
     text-align: left;
-    color: _palette(fg-light);
+    color: functions.palette(fg-light);
     font-size: 50%;
 }
 .comments__existing {
@@ -92,7 +95,7 @@ textarea {
     opacity: 90%;
 }
 .comment__reply-link {
-    color: _palette(fg-light);
+    color: functions.palette(fg-light);
     font-size: 180%;
     cursor: pointer;
 }
@@ -131,7 +134,7 @@ textarea {
     width: 100%;
     height: 100%;
     z-index: 99999;                         // This determines the order items (modal/background) appear in the Z direction
-    background-color: _palette(modal-bg);   // original: rgba(255, 255, 255, 0.85);
+    background-color: functions.palette(modal-bg);   // original: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(0.25em);          // [Aviram] add background defocus (blur)
     animation: fadein 0.25s ease-in;
 }
@@ -153,7 +156,7 @@ textarea {
     box-shadow: 0 0 0.25em 0 rgba(0,0,0,0.15); /* box-shadow: 0 2px 2px 2px rgba(0,0,0,.25); */
     padding: 1em; /* Was 16px */
     border-radius: 2px; /* Was 5px */
-    background: _palette(bg-alt); /* was white, actual color of the Modal window */
+    background: functions.palette(bg-alt); /* was white, actual color of the Modal window */
     animation: fadein .25s;
 }
 
@@ -179,10 +182,10 @@ textarea {
         box-shadow: none;
         opacity: 0.65;
 
-        @include vendor('transition', (
-			'transform #{_duration(menu)} ease',
-			'opacity #{_duration(menu)} ease',
-			'visibility #{_duration(menu)}'
+        @include skel.vendor('transition', (
+			'transform #{functions.duration(menu)} ease',
+			'opacity #{functions.duration(menu)} ease',
+			'visibility #{functions.duration(menu)}'
 		));
     }
 } 
@@ -214,7 +217,7 @@ textarea {
   animation: load7 1.8s infinite ease-in-out;
 }
 .loader {
-  color: _palette(highlight); // #ffffff;
+  color: functions.palette(highlight); // #ffffff;
   display: none;
   font-size: 10px;
   margin: 80px auto;

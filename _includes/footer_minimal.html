@@ -24,6 +24,9 @@
 
 <!-- Scripts -->
 	<script src="{{ "assets/js/jquery.min.js" | relative_url }}"></script>
+	{% if page.comments == true %}
+		<script src="{{ '/assets/js/comments.js' | relative_url }}"></script>
+	{% endif %}
 	<script src="{{ "assets/js/jquery.scrolly.min.js" | relative_url }}"></script>
 	<script src="{{ "assets/js/jquery.scrollex.min.js" | relative_url }}"></script>
 	<script src="{{ "assets/js/skel.min.js" | relative_url }}"></script>
