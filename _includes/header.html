@@ -3,7 +3,7 @@
 	
 <!-- Header -->
 <header id="header"{% if page.layout == "landing" %} class="alt style6"{% endif %}{% if page.layout == "home" %} class="alt"{% endif %}> 
-	<a href="{{ "" | relative_url }}" class="logo"><strong>{{ site.title }}</strong> <span>{{ site.subtitle }}</span></a>		<!-- [Aviram] Removed a backslash (/) after "...absolute_url }}/"-->
+	<a href="{{ "/" | relative_url }}" class="logo"><strong>{{ site.title }}</strong> <span>{{ site.subtitle }}</span></a>		<!-- [Aviram] Removed a backslash (/) after "...absolute_url }}/"-->
 	<nav>
 		<a href="#menu">Menu</a>
 	</nav>
@@ -14,7 +14,7 @@
 	<ul class="links">
         {% for page in site.pages %}
 		    {% if page.layout == "home" %}
-		        <li><a href="{{ "" | relative_url }}">{{ page.title }}</a></li>		<!-- [Aviram] Removed a backslash (/) after "...absolute_url }}/"-->
+		        <li><a href="{{ "/" | relative_url }}">{{ page.title }}</a></li>		<!-- [Aviram] Removed a backslash (/) after "...absolute_url }}/"-->
 	    	{% endif %}
 		{% endfor %}
 		{% for page in site.html_pages %}
