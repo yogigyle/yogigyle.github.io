@@ -93,8 +93,9 @@
 					}
 
 					> button[aria-controls='retreat-destinations'][aria-expanded='true'] {
-						// Match the destination row height at the larger button font size.
+						// Keep the label centered 2em below the divider while shortening the row.
 						line-height: 2.84375em;
+						padding-top: 0.578125em;
 					}
 
 					> .button {
@@ -116,7 +117,8 @@
 				all: unset;
 				@include skel.vendor('transition', (
 					'color #{functions.duration(transition)} ease-in-out',
-					'line-height 250ms ease-in-out'
+					'line-height 250ms ease-in-out',
+					'padding-top 250ms ease-in-out'
 				));
 
 				@media (prefers-reduced-motion: reduce) {
