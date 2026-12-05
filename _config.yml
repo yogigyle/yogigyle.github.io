@@ -12,8 +12,6 @@ state:
 zip_code: 
 country: 
 phone: +1 (718) 514-3867
-phone_key_href: 
-phone_key_text: 
 
 # homepage tiles
 tiles-source: pages # accepts "posts" or "pages"

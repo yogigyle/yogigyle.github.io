@@ -11,22 +11,20 @@ $(document).ready(function(){
   var email_key_text = JSON.parse("[47,22,26,0,50,89,27,8,73,21,28,26,0,79,15,111,109]");             // "Hover to reveal"
   var email_encoded = true;
 
-  var tel_key_href = JSON.parse("[60,10,26,95,89,25,67,93,21,74,82,78,83,89,88,50,50]"); // "Hover to reveal"
-  var tel_key_text = JSON.parse("[96,68,79,82,64,9,84,90,24,95,82,78,83,76,84,52,50,50]"); // "Hover to reveal"
-  var tel_encoded = true;
-  
-
   // If email address is hovered, decode it and show to user
   $("#email_obsf").hover(function() {
     if (email_encoded) {
       email_encoded = decodeContact("#email_obsf", email_key_href, email_key_text)
     }
   });
-  // if tel number is hovered, decode it and show to user
-  $("#tel_obsf").hover(function() {
-    if (tel_encoded) {
-      tel_encoded = decodeContact("#tel_obsf", tel_key_href, tel_key_text)
-    }
+  $("#tel_obsf").on("mouseenter.phoneReveal focus.phoneReveal click.phoneReveal", function() {
+    var link = $(this);
+    var encodedPhone = link.attr("data-phone").replace(/\+/g, " ");
+    var phone = decodeURIComponent(encodedPhone).split("").reverse().join("");
+    var dialNumber = (phone.charAt(0) === "+" ? "+" : "") + phone.replace(/\D/g, "");
+
+    link.attr("href", "tel:" + dialNumber).text(phone);
+    link.removeAttr("data-phone").off(".phoneReveal");
   });
   });
 

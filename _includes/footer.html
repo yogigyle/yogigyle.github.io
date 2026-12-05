@@ -54,13 +54,16 @@
 					<a id=email_obsf href="Hover to reveal">Hover to reveal</a>
 				</div>
 			</section>
+			{% assign contact_phone = site.phone | default: '' | strip %}
+			{% if contact_phone != empty %}
 			<section>
 				<div class="contact-method">
 					<span class="icon alt fa-phone"></span>
 					<h3>Phone</h3>
-					<a id=tel_obsf href="Hover to reveal">Hover to reveal</a>
+					<a id="tel_obsf" href="#" data-phone="{{ contact_phone | split: '' | reverse | join: '' | url_encode | escape }}">Hover to reveal</a>
 				</div>
 			</section>
+			{% endif %}
 			<section>
 				<div class="contact-method">
 					<span class="icon alt fa-home"></span>
