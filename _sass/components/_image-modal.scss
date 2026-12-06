@@ -56,6 +56,7 @@ dialog.slide-modal button {
 /* Modal Content */
 .slide-modal .modal-content {
   position: relative; // [Aviram] this is the parent, so all children positions (the buttons) must be relative to it.
+  max-width: 100%;
 }
 
 .mySlides {
@@ -63,7 +64,11 @@ dialog.slide-modal button {
 }
 
 .popImage {
-  max-height: 90vh;
+  max-width: 100%;
+  max-height: 85vh;
+  max-height: min(85dvh, calc(100dvh - 4rem));
+  margin: 0 auto;
+  object-fit: contain;
   display: block;   // [Aviram] added to avoid the small gap in <div> below the image ("inline" setting)
 }
 
@@ -75,11 +80,11 @@ dialog.slide-modal button.nextslide {
   position: absolute;
   top: 50%;
   width: 40px;
-  height: 150px;
+  height: clamp(44px, 30vh, 150px);
   transform: translateY(-50%);
   color: white;
   font-size: 18px;
-  transition: 0.6s ease;
+  transition: background-color 180ms ease;
   border-radius: 15px 0 0 15px;
   user-select: none;
   -webkit-user-select: none;
@@ -173,5 +178,14 @@ dialog.slide-modal button.close {
     &:after {
       opacity: 1;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-img,
+  dialog.slide-modal button,
+  dialog.slide-modal button.close::before,
+  dialog.slide-modal button.close::after {
+    transition: none;
   }
 }
