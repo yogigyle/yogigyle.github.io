@@ -3,49 +3,62 @@
 @use "../libs/mixins";
 @use "../libs/skel";
 
-///////////////////////
-///// [AVIRAM 2021-05-18] LIGHTBOX STARTS FROM HERE:
-///////////////////////
-
-/* The Modal (background) */
 .slide-modal {
-  @include skel.vendor('transition', (
-    'transform #{functions.duration(menu)} ease',
-    'opacity #{functions.duration(menu)} ease',
-    'visibility #{functions.duration(menu)}'
-  ));
-  position: fixed; /* Stay in place */
-  z-index: 99999; /* Sit on top */
-  left: 0;
-  top: 0;
-  width: 100%; /* Full width */
-  height: 100%; /* Full height */
-  overflow: auto; /* Enable scroll if needed */
-  background: color.adjust(functions.palette(bg), $alpha: -0.05);
-  backdrop-filter: blur(0.25em); // [Aviram] add background defocus (blur)
-  opacity: 0; /* Hidden by default */
-  pointer-events: none;
-  visibility: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  background: transparent;
+
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &::backdrop {
+    background: color.adjust(functions.palette(bg), $alpha: -0.05);
+    backdrop-filter: blur(0.25em);
+  }
 }
 
-/* Added by function openModal() */
-.slide-modal-visible {
-  opacity: 1;
-  pointer-events: auto;
-  visibility: visible;
+.image button.gallery-thumbnail,
+dialog.slide-modal button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  height: auto;
+  letter-spacing: normal;
+  padding: 0;
+
+  &:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 5px #242943;
+  }
+}
+
+.image button.gallery-thumbnail {
+  display: block;
+  width: 100%;
 }
 
 /* Modal Content */
-.modal-content {
+.slide-modal .modal-content {
   position: relative; // [Aviram] this is the parent, so all children positions (the buttons) must be relative to it.
 }
 
-/* Hide the slides by default */
 .mySlides {
-  display: none;
   padding: 0 40px; // [Aviram] adding left-right padding to separate the image from screen borders (mostly mobile)
 }
 
@@ -56,62 +69,44 @@
 
 
 /* Next & previous buttons */
-.prevslide,
-.nextslide {
+dialog.slide-modal button.prevslide,
+dialog.slide-modal button.nextslide {
   cursor: pointer;
   position: absolute;
   top: 50%;
   width: 40px;
-  padding: 60px 15px;
-  margin-top: -75px;
+  height: 150px;
+  transform: translateY(-50%);
   color: white;
-  // font-weight: bold;
   font-size: 18px;
   transition: 0.6s ease;
   border-radius: 15px 0 0 15px;
   user-select: none;
   -webkit-user-select: none;
-  border-bottom-style: none; // [AVIRAM] Used to remove the links underline emphasis
 }
 
 /* Position the "next button" to the right */
-.nextslide {
+dialog.slide-modal button.nextslide {
   right: 0;  // [AVIRAM] used to offset the right-side button same as the padding around the image
   border-radius: 0 15px 15px 0;
 }
 
 /* On hover of next\prev buttons, add a black background color with a little bit see-through */
 @media (hover: hover) { 
-  .prevslide:hover,
-  .nextslide:hover {
+  dialog.slide-modal button.prevslide:hover,
+  dialog.slide-modal button.nextslide:hover {
     background-color: rgba(0, 0, 0, 0.25);
   }
 }
 
-/* Number text (1/3 etc) */
-.numbertext {
-  color: #f2f2f2;
-  font-size: 12px;
-  padding: 8px 12px;
+.gallery-position {
   position: absolute;
-  opacity: 0;
-}
-
-/* Caption text 
-.caption-container {
-  text-align: center;
-  background-color: black;
-  padding: 2px 16px;
-  color: white;
-}*/
-
-img.demo {
-  opacity: 0.6;
-}
-
-.active,
-.demo:hover {
-  opacity: 1;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .hover-img { // [AVIRAM] Was "img.hover-shadow"
@@ -121,7 +116,7 @@ img.demo {
   transition: 0.3s; // Defines the transition time into the hover filter
 }
 
-.hover-img:hover {
+.hover-img:has(.gallery-thumbnail:hover) {
   filter: brightness(110%) sepia(25%);
   background-color: pink;
   // box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
@@ -129,14 +124,14 @@ img.demo {
 
 /* 100% Image Width on Smaller Screens */
 @media only screen and (max-width: 700px) {
-  .modal-content {
+  .slide-modal .modal-content {
     width: 100%;
   }
 }
 
 /* The Close Button */
 // [AVIRAM 2021-05-17] Close button design copied from _menu.scss
-.close {
+dialog.slide-modal button.close {
   @include skel.vendor('transition', 'color #{functions.duration(transition)} ease-in-out');
   -webkit-tap-highlight-color: rgba(0,0,0,0);
   border: 0;
@@ -145,14 +140,11 @@ img.demo {
   height: 4em;
   line-height: 4em;
   overflow: hidden;
-  padding-right: 1.25em;
   position: absolute;
   right: 0;
-  text-align: right;
-  text-indent: 8em;
   top: 0;
   white-space: nowrap;
-  width: 8em;
+  width: 4em;
   z-index: 999992;
 
   &:before, &:after {
