@@ -9,7 +9,7 @@ image:
 <i><strong>Creating a calming and inviting yoga space at home is a personal project that can truly make all the difference in sticking to a routine that serves you. Here are some of my favorite tips for setting up a space that will encourage you to enjoy practicing at home:</strong></i>
 <p>
 
-<span class="image right hover-img"><img onclick="openModal();currentSlide(1)" src="{% link assets/images/homespace1.webp %}" alt="" /></span>
+<span class="image right hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Find a Spot That Makes You Feel Peaceful" aria-haspopup="dialog" aria-controls="slideModal" data-slide="1"><img src="{% link assets/images/homespace1.webp %}" alt="" /></button></span>
 <h3>Find a Spot That Makes You Feel Peaceful</h3>
 <p>
 For me, this means somewhere with natural lighting that’s ideally free of noise and distractions. Never underestimate the power of lighting! A space with natural light will naturally energize the body and mind, especially during colder months when many people have minimal exposure to sunlight.
@@ -42,18 +42,18 @@ Avigyle
 
 
 <!-- The Modal/Lightbox -->
-<div id="slideModal" class="slide-modal">
+<dialog id="slideModal" class="slide-modal" aria-label="How to Create Your Home Yoga Sanctuary image gallery">
 	<!-- The Close button -->
-	<span class="close" onclick="closeModal()">&times;</span>
+	<button type="button" class="close" aria-label="Close" autofocus></button>
 	<!-- Modal content -->
 	<div class="modal-content">
 		<!-- The slides\images -->
 		<!-- Start ROW 1 -->
-		<div class="mySlides">
-			<img class="popImage" src="{% link assets/images/homespace1.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/homespace1.webp %}" alt="" />
 		</div>
   	</div>
-</div>
+</dialog>
 
 <!-- Calling the JavaScript code -->
 <script src="{{ '/assets/js/gallery.js' | relative_url }}"></script>

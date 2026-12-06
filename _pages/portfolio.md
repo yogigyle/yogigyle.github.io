@@ -7,7 +7,7 @@ nav-menu: true
 ---
 
 <!-- Main -->
-<div id="main">
+<main class="main-content">
 
 <!-- One 
 <section id="one">
@@ -29,99 +29,68 @@ nav-menu: true
 	<div class="box alt">
 		<div class="row 100% uniform">
 			<!-- Start ROW 1 -->
-			<div class="4u"><span class="image fit hover-img"><img onclick="openModal();currentSlide(1)" src="{% link assets/images/portfolio_2430.webp %}" alt="" /></span></div>
-			<div class="4u"><span class="image fit hover-img"><img onclick="openModal();currentSlide(2)" src="{% link assets/images/portfolio_2266.webp %}" alt="" /></span></div>
-			<div class="4u$"><span class="image fit hover-img"><img onclick="openModal();currentSlide(3)" src="{% link assets/images/portfolio_2367.webp %}" alt="" /></span></div>
+			<div class="4u"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Seated yoga pose with curved arms on the beach" aria-haspopup="dialog" aria-controls="slideModal" data-slide="1"><img src="{% link assets/images/portfolio_2430.webp %}" alt="" /></button></span></div>
+			<div class="4u"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Wheel pose on a blue mat by the sea" aria-haspopup="dialog" aria-controls="slideModal" data-slide="2"><img src="{% link assets/images/portfolio_2266.webp %}" alt="" /></button></span></div>
+			<div class="4u$"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Bent-leg headstand on a blue mat on the beach" aria-haspopup="dialog" aria-controls="slideModal" data-slide="3"><img src="{% link assets/images/portfolio_2367.webp %}" alt="" /></button></span></div>
 			<!-- Break ROW 2 -->
-			<div class="4u"><span class="image fit hover-img"><img onclick="openModal();currentSlide(4)" src="{% link assets/images/portfolio_1180.webp %}" alt="" /></span></div>
-			<div class="4u"><span class="image fit hover-img"><img onclick="openModal();currentSlide(5)" src="{% link assets/images/portfolio_1160.webp %}" alt="" /></span></div>
-			<div class="4u$"><span class="image fit hover-img"><img onclick="openModal();currentSlide(6)" src="{% link assets/images/portfolio_1156.webp %}" alt="" /></span></div>
+			<div class="4u"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: One leg lifted straight up in a backbend at dusk" aria-haspopup="dialog" aria-controls="slideModal" data-slide="4"><img src="{% link assets/images/portfolio_1180.webp %}" alt="" /></button></span></div>
+			<div class="4u"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Sunset silhouette holding a raised foot with both hands" aria-haspopup="dialog" aria-controls="slideModal" data-slide="5"><img src="{% link assets/images/portfolio_1160.webp %}" alt="" /></button></span></div>
+			<div class="4u$"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Seated backbend with one arm reaching overhead at dusk" aria-haspopup="dialog" aria-controls="slideModal" data-slide="6"><img src="{% link assets/images/portfolio_1156.webp %}" alt="" /></button></span></div>
 			<!-- Break ROW 3 -->
-			<div class="4u"><span class="image fit hover-img"><img onclick="openModal();currentSlide(7)" src="{% link assets/images/portfolio_6186.webp %}" alt="" /></span></div>
-			<div class="4u"><span class="image fit hover-img"><img onclick="openModal();currentSlide(8)" src="{% link assets/images/portfolio_6200.webp %}" alt="" /></span></div>
-			<div class="4u$"><span class="image fit hover-img"><img onclick="openModal();currentSlide(9)" src="{% link assets/images/portfolio_6226.webp %}" alt="" /></span></div>
+			<div class="4u"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Wide-legged side bend beside a railing as waves spray behind" aria-haspopup="dialog" aria-controls="slideModal" data-slide="7"><img src="{% link assets/images/portfolio_6186.webp %}" alt="" /></button></span></div>
+			<div class="4u"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Arm balance with both legs extended over a stone ledge by the sea" aria-haspopup="dialog" aria-controls="slideModal" data-slide="8"><img src="{% link assets/images/portfolio_6200.webp %}" alt="" /></button></span></div>
+			<div class="4u$"><span class="image fit hover-img"><button type="button" class="gallery-thumbnail" aria-label="Open image: Downward-facing dog on a stone ledge by the sea" aria-haspopup="dialog" aria-controls="slideModal" data-slide="9"><img src="{% link assets/images/portfolio_6226.webp %}" alt="" /></button></span></div>
 		</div>
 	</div>
 </section>
 
 <!-- The Modal/Lightbox -->
-<div id="slideModal" class="slide-modal">
+<dialog id="slideModal" class="slide-modal" aria-label="Portfolio image gallery" aria-describedby="gallery-position">
 	<!-- The Close button -->
-	<span class="close" onclick="closeModal()">&times;</span>
+	<button type="button" class="close" aria-label="Close" autofocus></button>
 	<!-- Modal content -->
 	<div class="modal-content">
 		<!-- The slides\images -->
 		<!-- Start ROW 1 -->
-		<div class="mySlides">
-			<div class="numbertext">1 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_2430.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_2430.webp %}" alt="Seated yoga pose with curved arms on the beach" />
 		</div>
-		<div class="mySlides">
-			<div class="numbertext">2 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_2266.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_2266.webp %}" alt="Wheel pose on a blue mat by the sea" />
 		</div>
-		<div class="mySlides">
-			<div class="numbertext">3 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_2367.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_2367.webp %}" alt="Bent-leg headstand on a blue mat on the beach" />
 		</div>
 		<!-- Break ROW 2 -->
-		<div class="mySlides">
-			<div class="numbertext">4 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_1180.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_1180.webp %}" alt="One leg lifted straight up in a backbend at dusk" />
 		</div>
-		<div class="mySlides">
-			<div class="numbertext">5 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_1160.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_1160.webp %}" alt="Sunset silhouette holding a raised foot with both hands" />
 		</div>
-		<div class="mySlides">
-			<div class="numbertext">6 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_1156.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_1156.webp %}" alt="Seated backbend with one arm reaching overhead at dusk" />
 		</div>
 		<!-- Break ROW 3 -->
-		<div class="mySlides">
-			<div class="numbertext">7 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_6186.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_6186.webp %}" alt="Wide-legged side bend beside a railing as waves spray behind" />
 		</div>
-		<div class="mySlides">
-			<div class="numbertext">8 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_6200.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_6200.webp %}" alt="Arm balance with both legs extended over a stone ledge by the sea" />
 		</div>
-		<div class="mySlides">
-			<div class="numbertext">9 / 9</div>
-			<img class="popImage" src="{% link assets/images/portfolio_6226.webp %}">
+		<div class="mySlides" hidden>
+			<img class="popImage" src="{% link assets/images/portfolio_6226.webp %}" alt="Downward-facing dog on a stone ledge by the sea" />
 		</div>
 		<!-- Next/previous controls -->
-		<a class="prevslide" onclick="plusSlides(-1)">&#10094;</a>
-		<a class="nextslide" onclick="plusSlides(1)">&#10095;</a>
-		<!-- Caption text 
-		<div class="caption-container">
-			<p id="caption"></p>
-		</div> -->
-		<!-- Thumbnail image controls
-		<div class="column">
-			<img class="demo" src="{% link assets/images/portfolio_2430.webp %}" onclick="currentSlide(1)" alt="Nature">
-		</div>
-		<div class="column">
-			<img class="demo" src="{% link assets/images/portfolio_2266.webp %}" onclick="currentSlide(2)" alt="Snow">
-		</div>
-		<div class="column">
-			<img class="demo" src="{% link assets/images/portfolio_2367.webp %}" onclick="currentSlide(3)" alt="Mountains">
-		</div>
-		<div class="column">
-			<img class="demo" src="img4.jpg" onclick="currentSlide(4)" alt="Lights">
-		</div> -->
-  	</div>
-</div>
+		<button type="button" class="prevslide" aria-label="Previous image">&#10094;</button>
+		<button type="button" class="nextslide" aria-label="Next image">&#10095;</button>
+		<p id="gallery-position" class="gallery-position" role="status"></p>
+	</div>
+</dialog>
+
+	</div>
+</section>
+</main>
 
 <!-- Calling the JavaScript code -->
 <script src="{{ '/assets/js/gallery.js' | relative_url }}"></script>
-
-<script>
-	// Aviram's to-do list of the gallery implementation:
-	// * Make the background blurred out when gallery is open
-	// * Make images transition fadein\fadeout between them
-	// * DONE - Position the popped up image in center, with bezels (spacing) from top and bottom of browser
-	// * DONE - Merge the gallery script into _main.js ??
-	// * DONE - Add rounded edges to the pics in gallery
-	// * DONE - Create infrastructure for single image enlarge pop-up for blog posts
-</script>

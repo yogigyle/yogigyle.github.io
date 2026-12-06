@@ -8,7 +8,7 @@ author: null
 ---
 
 <!-- Main -->
-<div id="main" class="alt">
+<main class="main-content alt">
 
 <!-- One -->
 <section id="one">
@@ -22,7 +22,7 @@ author: null
 </section>
 
 <!-- Main -->
-<div id="main" class="alt">
+<div class="main-content alt">
 
 <!-- Two -->
 <section id="two" class="spotlights2">
@@ -163,3 +163,5 @@ author: null
 		</div>
 	</section>
 </section>
+</div>
+</main>

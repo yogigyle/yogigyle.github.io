@@ -1,71 +1,97 @@
-// *** [AVIRAM] JS code to enable pop-up modals with enlarged images ***
-// Open the Modal
-var modal = document.getElementById("slideModal")
-var wrapper = document.getElementById("wrapper")
+document.querySelectorAll('dialog.slide-modal').forEach(function (dialog) {
+  const slides = dialog.querySelectorAll('.mySlides');
+  const close = dialog.querySelector('.close');
+  const previous = dialog.querySelector('.prevslide');
+  const next = dialog.querySelector('.nextslide');
+  const position = dialog.querySelector('.gallery-position');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let opener;
+  let fade;
 
-function openModal() {
-  modal.classList.add('slide-modal-visible');
-  wrapper.classList.add('wrapperBlur');
-}
-
-// Close the Modal:
-  // Close by clicking on element with onclick:CloseModal() function:
-  function closeModal() {
-    modal.classList.remove('slide-modal-visible');
-    wrapper.classList.remove('wrapperBlur');
-  }
-
-  // When the user clicks anywhere outside of the modal, close the modal:
-  window.onclick = function(event) {
-    if (event.target == modal) {
-      modal.classList.remove('slide-modal-visible');
-      wrapper.classList.remove('wrapperBlur');
+  function stopFade() {
+    if (fade) {
+      fade.cancel();
+      fade = null;
     }
   }
 
-  // Add event listener to close modal on ESC key press:
-  document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-      modal.classList.remove('slide-modal-visible');
-      wrapper.classList.remove('wrapperBlur');
+  function fadeIn() {
+    stopFade();
+    const image = slides[current].querySelector('.popImage');
+    if (!reducedMotion.matches && image.animate) {
+      fade = image.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 180,
+        easing: 'ease-out'
+      });
+    }
+  }
+
+  function showSlide(index) {
+    slides[current].hidden = true;
+    current = (index + slides.length) % slides.length;
+    slides[current].hidden = false;
+  }
+
+  function announcePosition() {
+    position.textContent = 'Image ' + (current + 1) + ' of ' + slides.length;
+  }
+
+  function navigate(step) {
+    showSlide(current + step);
+    announcePosition();
+    fadeIn();
+  }
+
+  reducedMotion.addEventListener('change', stopFade);
+
+  document.querySelectorAll('.gallery-thumbnail[aria-controls="' + dialog.id + '"]').forEach(function (thumbnail) {
+    thumbnail.addEventListener('click', function () {
+      opener = thumbnail;
+      showSlide(Number(thumbnail.dataset.slide) - 1);
+      if (position) {
+        announcePosition();
+      }
+      dialog.showModal();
+      fadeIn();
+    });
+  });
+
+  function closeGallery() {
+    stopFade();
+    dialog.close();
+    if (opener) {
+      opener.focus();
+      opener = null;
+    }
+  }
+
+  close.addEventListener('click', closeGallery);
+  dialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    closeGallery();
+  });
+
+  dialog.addEventListener('click', function (event) {
+    if (!event.target.closest('.popImage, button')) {
+      closeGallery();
     }
   });
 
-// Initialize variable to hold first slide
-var slideIndex = 1;
+  if (previous && next) {
+    previous.addEventListener('click', function () {
+      navigate(-1);
+    });
 
-// Run "showSlides" function
-// showSlides(slideIndex); // [AVIRAM] This doesn't seem to be needed, showSlides function is initiated upon clicking on image
+    next.addEventListener('click', function () {
+      navigate(1);
+    });
 
-// Next/previous controls
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
-
-// Identifier control for each image
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
-
-// ??
-function showSlides(n) {
-  var i;
-  var slides = document.getElementsByClassName("mySlides");
-  // var dots = document.getElementsByClassName("demo");
-  // var captionText = document.getElementById("caption");
-  
-  if (n > slides.length) {slideIndex = 1}
-  if (n < 1) {slideIndex = slides.length}
-
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
+    dialog.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        navigate(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
   }
-
-  // for (i = 0; i < dots.length; i++) {
-  //   dots[i].className = dots[i].className.replace(" active", "");
-  // }
-
-  slides[slideIndex-1].style.display = "block";
-  // dots[slideIndex-1].className += " active";
-  // captionText.innerHTML = dots[slideIndex-1].alt;
-}
+});
