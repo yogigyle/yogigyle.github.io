@@ -8,7 +8,9 @@ JEKYLL_ENV=development bundle exec jekyll serve --config _config.yml,_config_dev
 ```
 
 Open http://localhost:4001 through the forwarded port. The comment form shows
-Google's public reCAPTCHA v2 test checkbox and keeps Submit disabled.
+Google's public reCAPTCHA v2 test checkbox. Fill out the form and check the box
+to enable Submit. A simulated submission shows the spinner and confirmation
+modal. The comment stays in your browser.
 
 To generate the production site locally using the same configuration as GitHub
 Pages, run the following command.

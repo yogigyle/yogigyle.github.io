@@ -3,7 +3,7 @@
 // [AVIRAM] You may see there's an additional file named main.js (in assets\js\main.js), that one is the original Forty main.js file
 
 (function ($) {
-  $('.js-form[action]').submit(function () {
+  $('.js-form[action], .js-form[data-comment-preview]').submit(function () {
     var form = this;
     var $form = $(form);
     var submitButton = document.getElementById('comment-form-submit');
@@ -15,17 +15,36 @@
     submitButton.disabled = true;
     $form.addClass('disabled');
 
+    function resetForm() {
+      form.reset();
+      var cancelReply = document.getElementById('cancel-comment-reply-link');
+      if (cancelReply.onclick) {
+        cancelReply.click();
+      }
+    }
+
+    function finishSubmission() {
+      submitButton.disabled = true;
+      $form.removeClass('disabled');
+      grecaptcha.reset();
+    }
+
+    if (form.hasAttribute('data-comment-preview')) {
+      setTimeout(function () {
+        resetForm();
+        finishSubmission();
+        showModal('Preview complete', 'Your comment stayed in this browser.');
+      }, 1000);
+      return false;
+    }
+
     $.ajax({
       type: $form.attr('method'),
       url: $form.attr('action'),
       data: $form.serialize(),
       contentType: 'application/x-www-form-urlencoded',
       success: function () {
-        form.reset();
-        var cancelReply = document.getElementById('cancel-comment-reply-link');
-        if (cancelReply.onclick) {
-          cancelReply.click();
-        }
+        resetForm();
         showModal('Comment Submitted', 'Thank you for your comment.');
       },
       error: function (err) {
@@ -36,11 +55,7 @@
         }
         showModal('Comment Submission Failed', message);
       },
-      complete: function () {
-        submitButton.disabled = true;
-        $form.removeClass('disabled');
-        grecaptcha.reset();
-      }
+      complete: finishSubmission
     });
     return false;
   });
@@ -164,7 +179,7 @@
 // [Aviram 2024-04-23] Adding a script to disable the submit button until reCaptcha is done:
 function enableBtn(){
 	var button = document.getElementById("comment-form-submit");
-	if (button.form.hasAttribute('action') && !button.form.classList.contains('disabled')) {
+	if ((button.form.hasAttribute('action') || button.form.hasAttribute('data-comment-preview')) && !button.form.classList.contains('disabled')) {
 	  button.disabled = false;
 	}
   }

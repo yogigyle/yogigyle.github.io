@@ -1,5 +1,6 @@
 # Google's public reCAPTCHA v2 test credentials
 staticman_url: ""
+comment_preview: true
 reCaptcha:
   siteKey: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
   secret: "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"

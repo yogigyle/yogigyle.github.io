@@ -3,7 +3,11 @@
 {% if jekyll.environment == "production" and site.staticman_url and site.staticman_url != empty %}
   {% assign comment_submission_enabled = true %}
 {% endif %}
-<form class="js-form form"{% if comment_submission_enabled %} method="post" action="{{ site.staticman_url }}"{% else %} onsubmit="return false"{% endif %}>
+{% assign comment_preview_enabled = false %}
+{% if jekyll.environment == "development" and site.comment_preview == true %}
+  {% assign comment_preview_enabled = true %}
+{% endif %}
+<form class="js-form form"{% if comment_preview_enabled %} data-comment-preview{% endif %}{% if comment_submission_enabled %} method="post" action="{{ site.staticman_url }}"{% else %} onsubmit="return false"{% endif %}>
   <input type="hidden" id="comment-replying-to-uid" name="fields[replying_to_uid]" value="">
   {% if comment_submission_enabled %}
   <input type="hidden" name="options[origin]" value="{{ page.url | absolute_url }}">
@@ -40,7 +44,7 @@
     </div> -->
 
     <ul class="actions">
-      <li><div id="reCaptcha" class="g-recaptcha" data-sitekey="{{ site.reCaptcha.siteKey }}"{% if comment_submission_enabled %} data-callback="enableBtn" data-expired-callback="disableBtn" data-error-callback="disableBtn"{% endif %}></div></li>
+      <li><div id="reCaptcha" class="g-recaptcha" data-sitekey="{{ site.reCaptcha.siteKey }}"{% if comment_submission_enabled or comment_preview_enabled %} data-callback="enableBtn" data-expired-callback="disableBtn" data-error-callback="disableBtn"{% endif %}></div></li>
       <!-- <li><p>&emsp;</p></li> [Aviram] Space to separate the reCAPTCHA and the buttons -->
       <li><input type="submit" value="Submit" class="special" id="comment-form-submit" disabled /></li>
       <!-- <li><input type="reset" value="Clear" /></li> [Aviram] no need for a clear button? -->
