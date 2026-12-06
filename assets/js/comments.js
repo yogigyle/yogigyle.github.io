@@ -7,8 +7,14 @@
   
 	$('.js-form').submit(function () {
 	  var form = this;
+	  var $form = $(form);
+	  var submitButton = document.getElementById('comment-form-submit');
+	  if (submitButton.disabled || $form.hasClass('disabled')) {
+		return false;
+	  }
   
-	  $(form).addClass('disabled');
+	  submitButton.disabled = true;
+	  $form.addClass('disabled');
 	  // [AVIRAM] This is the loading/sending message with the moving icon (currently disabled):
 	  // $("#comment-form-submit").html('<svg class="icon spin"><use xlink:href="/assets/icons/icons.svg#icon-loading"></use></svg> Loading...');
   
@@ -21,8 +27,6 @@
 		  showModal('Comment Submitted', 'Thank you!<br>Your comment is pending moderation and will appear shortly.');
 		  // $("#comment-form-submit").html("Submit"); // [Aviram] make the button show submit again instead of loading animation
 		  $(form)[0].reset();
-		  $(form).removeClass('disabled');
-		  grecaptcha.reset();
 		},
 
 		error: function (err) {
@@ -30,8 +34,11 @@
 		  var ecode = (err.responseJSON || {}).errorCode || "unknown";
 		  showModal('Comment Submission Failed', 'Sorry, something went wrong...<br>[' + ecode + ']');
 		  // $("#comment-form-submit").html("Submit") // [Aviram] make the button show submit again instead of loading animation
-		  $(form).removeClass('disabled');
+		},
+		complete: function () {
+		  submitButton.disabled = true;
 		  grecaptcha.reset();
+		  $form.removeClass('disabled');
 		}
 	  });
 	  return false;
@@ -155,10 +162,12 @@
 
 // [Aviram 2024-04-23] Adding a script to disable the submit button until reCaptcha is done:
 function enableBtn(){
-	document.getElementById("comment-form-submit").disabled = false;
+	var button = document.getElementById("comment-form-submit");
+	if (!button.form.classList.contains('disabled')) {
+	  button.disabled = false;
+	}
   }
 
 function disableBtn(){
 	document.getElementById("comment-form-submit").disabled = true;
   }
-  
