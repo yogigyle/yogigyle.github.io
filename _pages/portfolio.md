@@ -7,7 +7,7 @@ nav-menu: true
 ---
 
 <!-- Main -->
-<div id="main">
+<main class="main-content">
 
 <!-- One 
 <section id="one">
@@ -112,6 +112,10 @@ nav-menu: true
 		</div> -->
   	</div>
 </div>
+
+	</div>
+</section>
+</main>
 
 <!-- Calling the JavaScript code -->
 <script src="{{ '/assets/js/gallery.js' | relative_url }}"></script>

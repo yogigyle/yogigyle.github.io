@@ -6,7 +6,7 @@ image: assets/images/main_about.webp
 nav-menu: true
 ---
 <!-- Main -->
-<div id="main" class="alt">
+<main class="main-content alt">
 
 <!-- One -->
 <section id="one">

@@ -7,7 +7,7 @@ nav-menu: true
 ---
 
 <!-- Main -->
-<div id="main">
+<main class="main-content">
 
 <!-- INTRO, TURNED OFF:
 <section id="one">
@@ -109,4 +109,4 @@ nav-menu: true
 	</div>
 </section>
 
-</div>
+</main>
