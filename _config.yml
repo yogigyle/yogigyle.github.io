@@ -2,6 +2,7 @@
 title: Home of the Flow
 subtitle: by Avigyle Zeitchik
 email: gyle@yogigyle.com
+formspree_url: https://formspree.io/f/xeakqpqk
 description: Yoga is an experiential science.<br /> Practice it. Live it. Breathe it.
 baseurl: # (Was "/welcome") the subpath of your site, e.g. /blog
 url: https://yogigyle.com # (Was empty) the base hostname & protocol for your site
@@ -75,10 +76,6 @@ defaults:
       type: "pages"
     values:
       permalink: /:basename/
-
-# [Aviram 2024-04-20] Adding FormEasy URL:
-formeasy:
-  url: https://script.google.com/macros/s/AKfycbxo0crdRI619kf-99RZIrq7XNDbn-5bxLpN50JyyMZlrRnZSJjGuRY-Z1O96jlmh4TkyQ/exec
 
 # [Aviram 2025-01-10] Adding Google Analytics:
 google_analytics:

@@ -5,8 +5,7 @@
 <section id="contact">
 	<div class="inner">
 		<section>
-			<!-- FormSpree (free plan - 50 submissions per month) -->
-			<form action="https://formspree.io/{{ site.email }}" method="POST">
+			<form action="{{ site.formspree_url | escape }}" method="POST">
 				<div class="field half first">
 					<label for="name">Name</label>
 					<input type="text" name="name" id="name" required />
@@ -25,25 +24,6 @@
 				</ul>
 			</form>
 			
-			<!-- FabForm - new contact forms implementation - currently DISABLED because it offers no email notifications  -->
-			<!-- <form action="https://fabform.io/f/tUoCGvv" method="POST">
-				<div class="field half first">
-					<label for="name">Name</label>
-					<input type="text" name="name" id="name" required />
-				</div>
-				<div class="field half">
-					<label for="email">Email</label>
-					<input type="text" name="email" id="email" required />
-				</div>
-				<div class="field">
-					<label for="message">Message</label>
-					<textarea name="message" id="message" rows="6"></textarea>
-				</div>
-				<ul class="actions">
-					<li><input type="submit" value="Send Message" class="special" /></li>
-					<li><input type="reset" value="Clear" /></li>
-				</ul>
-			</form> -->
 
 		</section>
 		<section class="split">
@@ -127,5 +107,4 @@
 	<script src="{{ "assets/js/util.js" | relative_url }}"></script>
 	<!--[if lte IE 8]><script src="{{ "assets/js/ie/respond.min.js" | relative_url }}"></script><![endif]-->
 	<script src="{{ "assets/js/main.js" | relative_url }}"></script>
-	<script src="{{ "assets/js/formeasy.js" | relative_url }}"></script> <!-- [AVIRAM] Script for FormEasy implementation -->
 	<script src="{{ "assets/js/email_obsf.js" | relative_url }}"></script>
