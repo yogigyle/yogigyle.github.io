@@ -47,20 +47,23 @@
 
 		</section>
 		<section class="split">
+			{% assign contact_email = site.email | default: '' | strip %}
+			{% if contact_email != empty %}
 			<section>
 				<div class="contact-method">
 					<span class="icon alt fa-envelope"></span>
 					<h3>Email</h3>
-					<a id=email_obsf href="Hover to reveal">Hover to reveal</a>
+					<a id="email_obsf" href="#" data-contact="{{ contact_email | split: '' | reverse | join: '' | url_encode | escape }}">Reveal email address</a>
 				</div>
 			</section>
+			{% endif %}
 			{% assign contact_phone = site.phone | default: '' | strip %}
 			{% if contact_phone != empty %}
 			<section>
 				<div class="contact-method">
 					<span class="icon alt fa-phone"></span>
 					<h3>Phone</h3>
-					<a id="tel_obsf" href="#" data-phone="{{ contact_phone | split: '' | reverse | join: '' | url_encode | escape }}">Hover to reveal</a>
+					<a id="tel_obsf" href="#" data-contact="{{ contact_phone | split: '' | reverse | join: '' | url_encode | escape }}">Hover to reveal</a>
 				</div>
 			</section>
 			{% endif %}
