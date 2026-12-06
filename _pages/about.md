@@ -1,6 +1,6 @@
 ---
 layout: page
-title: About Gyle
+title: About Me
 description: A journey of the self, through the self, to the self
 image: assets/images/main_about.webp
 nav-menu: true
@@ -43,7 +43,7 @@ Avigyle</p>
 
 
 <!-- The Modal/Lightbox -->
-<dialog id="slideModal" class="slide-modal" aria-label="About Gyle image gallery">
+<dialog id="slideModal" class="slide-modal" aria-label="{{ page.title | escape }} image gallery">
 	<!-- The Close button -->
 	<button type="button" class="close" aria-label="Close" autofocus></button>
 	<!-- Modal content -->
