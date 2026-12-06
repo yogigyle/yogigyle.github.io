@@ -3,58 +3,59 @@
 // [AVIRAM] You may see there's an additional file named main.js (in assets\js\main.js), that one is the original Forty main.js file
 
 (function ($) {
-	var $comments = $('.js-comments');
-  
-	$('.js-form').submit(function () {
-	  var form = this;
-	  var $form = $(form);
-	  var submitButton = document.getElementById('comment-form-submit');
-	  if (submitButton.disabled || $form.hasClass('disabled')) {
-		return false;
-	  }
-  
-	  submitButton.disabled = true;
-	  $form.addClass('disabled');
-	  // [AVIRAM] This is the loading/sending message with the moving icon (currently disabled):
-	  // $("#comment-form-submit").html('<svg class="icon spin"><use xlink:href="/assets/icons/icons.svg#icon-loading"></use></svg> Loading...');
-  
-	  $.ajax({
-		type: $(this).attr('method'),
-		url:  $(this).attr('action'),
-		data: $(this).serialize(),
-		contentType: 'application/x-www-form-urlencoded',
-		success: function (data) {
-		  showModal('Comment Submitted', 'Thank you!<br>Your comment is pending moderation and will appear shortly.');
-		  // $("#comment-form-submit").html("Submit"); // [Aviram] make the button show submit again instead of loading animation
-		  $(form)[0].reset();
-		},
+  $('.js-form[action]').submit(function () {
+    var form = this;
+    var $form = $(form);
+    var submitButton = document.getElementById('comment-form-submit');
+    var response = form.elements['g-recaptcha-response'];
+    if (submitButton.disabled || $form.hasClass('disabled') || !response || !response.value) {
+      return false;
+    }
 
-		error: function (err) {
-		  console.log(err);
-		  var ecode = (err.responseJSON || {}).errorCode || "unknown";
-		  showModal('Comment Submission Failed', 'Sorry, something went wrong...<br>[' + ecode + ']');
-		  // $("#comment-form-submit").html("Submit") // [Aviram] make the button show submit again instead of loading animation
-		},
-		complete: function () {
-		  submitButton.disabled = true;
-		  grecaptcha.reset();
-		  $form.removeClass('disabled');
-		}
-	  });
-	  return false;
-	});
-  
-	$('.js-close-modal').click(function () {
-	  $('body').removeClass('show-modal');
-	});
-  
-	function showModal(title, message) {
-	  $('.js-modal-title').text(title);
-	  $('.js-modal-text').html(message);
-	  $('body').addClass('show-modal');
-	}
-  })(jQuery);
-  
+    submitButton.disabled = true;
+    $form.addClass('disabled');
+
+    $.ajax({
+      type: $form.attr('method'),
+      url: $form.attr('action'),
+      data: $form.serialize(),
+      contentType: 'application/x-www-form-urlencoded',
+      success: function () {
+        form.reset();
+        var cancelReply = document.getElementById('cancel-comment-reply-link');
+        if (cancelReply.onclick) {
+          cancelReply.click();
+        }
+        showModal('Comment Submitted', 'Thank you for your comment.');
+      },
+      error: function (err) {
+        var code = (err.responseJSON || {}).errorCode;
+        var message = 'Your comment could not be submitted. Please try again.';
+        if (typeof code === 'string' && code) {
+          message += ' [' + code + ']';
+        }
+        showModal('Comment Submission Failed', message);
+      },
+      complete: function () {
+        submitButton.disabled = true;
+        $form.removeClass('disabled');
+        grecaptcha.reset();
+      }
+    });
+    return false;
+  });
+
+  $('.js-close-modal').click(function () {
+    $('body').removeClass('show-modal');
+  });
+
+  function showModal(title, message) {
+    $('.js-modal-title').text(title);
+    $('.js-modal-text').text(message);
+    $('body').addClass('show-modal');
+  }
+})(jQuery);
+
   // Staticman comment replies, from https://github.com/mmistakes/made-mistakes-jekyll
   // modified from Wordpress https://core.svn.wordpress.org/trunk/wp-includes/js/comment-reply.js
   // Released under the GNU General Public License - https://wordpress.org/about/gpl/
@@ -163,7 +164,7 @@
 // [Aviram 2024-04-23] Adding a script to disable the submit button until reCaptcha is done:
 function enableBtn(){
 	var button = document.getElementById("comment-form-submit");
-	if (!button.form.classList.contains('disabled')) {
+	if (button.form.hasAttribute('action') && !button.form.classList.contains('disabled')) {
 	  button.disabled = false;
 	}
   }

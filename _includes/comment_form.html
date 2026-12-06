@@ -1,11 +1,17 @@
 <!-- Add new comment form -->
-<form class="js-form form" method="post" action="{{ site.staticman_url }}">
+{% assign comment_submission_enabled = false %}
+{% if jekyll.environment == "production" and site.staticman_url and site.staticman_url != empty %}
+  {% assign comment_submission_enabled = true %}
+{% endif %}
+<form class="js-form form"{% if comment_submission_enabled %} method="post" action="{{ site.staticman_url }}"{% else %} onsubmit="return false"{% endif %}>
+  <input type="hidden" id="comment-replying-to-uid" name="fields[replying_to_uid]" value="">
+  {% if comment_submission_enabled %}
   <input type="hidden" name="options[origin]" value="{{ page.url | absolute_url }}">
   <input type="hidden" name="options[parent]" value="{{ page.url | absolute_url }}">
-  <input type="hidden" id="comment-replying-to-uid" name="fields[replying_to_uid]" value="">
   <input type="hidden" name="options[slug]" value="{{ page.slug }}">
   <input type="hidden" name="options[reCaptcha][siteKey]" value="{{ site.reCaptcha.siteKey }}">
   <input type="hidden" name="options[reCaptcha][secret]"  value="{{ site.reCaptcha.secret }}">
+  {% endif %}
 
   <!-- Spinner animation when submitting comment: -->
   <div class="loader"></div>
@@ -13,7 +19,7 @@
   <section>
     <div class="field">
       <label for="message"><h2>Add Comment</h2>
-        <textarea class="text" name="fields[message]" type="text" id="message" placeholder="Your comment" required rows="4"></textarea>
+        <textarea class="text" name="fields[message]" id="message" placeholder="Your comment" required rows="4"></textarea>
       </label>
     </div>
   
@@ -34,12 +40,12 @@
     </div> -->
 
     <ul class="actions">
-      <li><div id="reCaptcha" class="g-recaptcha" data-sitekey="{{ site.reCaptcha.siteKey }}" data-callback="enableBtn" data-expired-callback="disableBtn"></div></li>
+      <li><div id="reCaptcha" class="g-recaptcha" data-sitekey="{{ site.reCaptcha.siteKey }}"{% if comment_submission_enabled %} data-callback="enableBtn" data-expired-callback="disableBtn" data-error-callback="disableBtn"{% endif %}></div></li>
       <!-- <li><p>&emsp;</p></li> [Aviram] Space to separate the reCAPTCHA and the buttons -->
-      <li><input type="submit" value="Submit" class="special" id="comment-form-submit" disabled="true" /></li> <!-- [Aviram 2024-04-23] chgnaed type='submit' to type='button' -->
+      <li><input type="submit" value="Submit" class="special" id="comment-form-submit" disabled /></li>
       <!-- <li><input type="reset" value="Clear" /></li> [Aviram] no need for a clear button? -->
       <li><a class="button" rel="nofollow" id="cancel-comment-reply-link" href="{{ page.url | relative_url }}#respond" style="display:none">Cancel Reply</a></li>
-    </u1>
+    </ul>
   </section>
 </form>
 
