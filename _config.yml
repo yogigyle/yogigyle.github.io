@@ -44,6 +44,7 @@ exclude:
 - CONTRIBUTING.md
 - README.md
 - _config_dev.yml
+- staticman.yml
 
 # Staticman v2 comments (using GitHub account as bot)
 # staticman_url: https://yogigyle-staticman.onrender.com/v2/entry/yogigyle/yogigyle.github.io/master/comments

@@ -91,9 +91,14 @@
       url: action,
       data: data,
       timeout: 30000,
+      dataType: 'json',
       contentType: 'application/x-www-form-urlencoded',
-      success: function () {
-        finish('Comment Submitted', 'Thank you for your comment.', true);
+      success: function (response) {
+        if (response && response.success === true) {
+          finish('Comment Submitted', 'Thank you for your comment.', true);
+        } else {
+          finish('Submission Unconfirmed', 'Check the post before submitting your comment again.', false);
+        }
       },
       error: function (xhr, status) {
         var response = xhr.responseJSON || {};
