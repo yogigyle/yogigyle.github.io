@@ -14,7 +14,7 @@
 	input[type="submit"],
 	input[type="reset"],
 	input[type="button"],
-	button,
+	button:where(:not(.comment__reply-link)),
 	.button {
 		@include skel.vendor('appearance', 'none');
 		@include skel.vendor('transition', (

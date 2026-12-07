@@ -6,7 +6,8 @@
   var submit = document.getElementById('comment-form-submit');
   var message = document.getElementById('message');
   var parent = document.getElementById('comment-replying-to-uid');
-  var context = document.getElementById('comment-reply-context');
+  var heading = document.getElementById('comment-form-heading');
+  var defaultHeading = heading.textContent;
   var cancel = document.getElementById('cancel-comment-reply-link');
   var replies = $('.comment__reply-link');
   var modal = document.querySelector('.modal');
@@ -15,8 +16,7 @@
 
   function clearReply() {
     parent.value = '';
-    context.textContent = '';
-    context.hidden = true;
+    heading.textContent = defaultHeading;
     cancel.hidden = true;
     replyButton = null;
   }
@@ -24,11 +24,10 @@
   replies.on('click', function () {
     replyButton = this;
     parent.value = this.dataset.replyId;
-    context.textContent = 'Replying to ' + this.dataset.replyName;
-    context.hidden = false;
+    heading.textContent = 'Replying to ' + this.dataset.replyName;
     cancel.hidden = false;
     form.scrollIntoView({ block: 'start' });
-    message.focus();
+    message.focus({ preventScroll: true });
   });
 
   cancel.addEventListener('click', function () {

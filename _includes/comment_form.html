@@ -21,9 +21,8 @@
   <div class="loader"></div>
 
   <section>
-    <p id="comment-reply-context" hidden></p>
     <div class="field">
-      <label for="message"><h2>Add Comment</h2>
+      <label for="message"><h2 id="comment-form-heading">Add Comment</h2>
         <textarea class="text" name="fields[message]" id="message" placeholder="Your comment" required rows="4"></textarea>
       </label>
     </div>
@@ -49,7 +48,7 @@
       <!-- <li><p>&emsp;</p></li> [Aviram] Space to separate the reCAPTCHA and the buttons -->
       <li><input type="submit" value="Submit" class="special" id="comment-form-submit" disabled /></li>
       <!-- <li><input type="reset" value="Clear" /></li> [Aviram] no need for a clear button? -->
-      <li><button type="button" id="cancel-comment-reply-link" hidden>Cancel Reply</button></li>
+      <li><input type="button" id="cancel-comment-reply-link" value="Cancel Reply" hidden /></li>
     </ul>
   </section>
 </form>
