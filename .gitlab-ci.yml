@@ -1,10 +1,10 @@
-image: ruby
+image: ruby:3.3
 
 pages:
   stage: build
   script:
-  - gem install jekyll
-  - jekyll build -d public
+  - bundle install
+  - JEKYLL_ENV=production bundle exec jekyll build --config _config.yml -d public
   artifacts:
     paths:
     - public

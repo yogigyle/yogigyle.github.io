@@ -1,13 +1,13 @@
 <!-- Generating a comment's content into the webpage -->
 {%- capture article_class %}js-comment comment{% if include.name == site.author.name %} admin{% endif %}{% if include.is_reply %} child{% endif %}{% endcapture %}
 {% assign comment_id = include.uid | prepend: 'comment-' %}
-<article id="{{ comment_id }}" class="anchorlink {{ article_class }}" uid="{{ include.uid }}">
+<article id="{{ comment_id | escape }}" class="anchorlink {{ article_class }}" >
 
   <div class="comment__author">
-    {{- include.name | strip_html -}} &nbsp;
+    {{- include.name | strip_html | escape -}} &nbsp;
     <span class="comment__date">
       {%- if include.date -%}
-        <a href="#{{ comment_id}}" title="Permalink to this comment">
+        <a href="#{{ comment_id | escape }}" title="Permalink to this comment">
         {{- include.date | date:"%B %eth, %Y %H:%M" -}}
         </a>
       {%- endif -%}
@@ -15,14 +15,14 @@
   </div>
 
   <div class="comment__body">
-    {{ include.message | strip_html | markdownify }}
+    {{ include.message | strip_html | markdownify | sanitize_comment_html }}
   </div>
 
 {% if include.is_reply %}
 </article>
 {% else %}
     <div class="comment__meta">
-      <a rel="nofollow" class="comment__reply-link" onclick="return addComment.moveForm('{{ comment_id }}', 'respond', '{{ page.slug }}', '{{ include.uid }}')">↪&#xFE0E; Reply to {{ include.name }}</a>
+      <button type="button" class="comment__reply-link" data-reply-id="{{ include.uid | escape }}" data-reply-name="{{ include.name | strip_html | escape }}">↪&#xFE0E; Reply to {{ include.name | strip_html | escape }}</button>
     </div>
 </article>
 

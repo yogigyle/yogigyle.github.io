@@ -4,7 +4,7 @@
   <!-- Existing comments -->
   <div class="comments__existing">
     <h1>Comments</h1>
-    {% assign comments = site.data.comments[page.slug] | where_exp: "item", "item.replying_to_uid == ''" %}
+    {% assign comments = site.data.comments[page.slug] | where_exp: "item", "item.replying_to_uid == '' or item.replying_to_uid == nil" %}
     {% assign comments_by_date = comments | sort: 'date' | reverse %}
     <!-- List main comments in reverse date order, newest first. List replies in date order, oldest first. -->
     {% for comment in comments_by_date %}
@@ -24,5 +24,3 @@
     {% include comment_form.html %}
   </div>
 </section>
-
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
