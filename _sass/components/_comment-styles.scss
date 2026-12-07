@@ -95,17 +95,32 @@ textarea {
     opacity: 90%;
 }
 .comment__reply-link {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px dotted;
     color: functions.palette(fg-light);
+    font: inherit;
     font-size: 180%;
+    letter-spacing: inherit;
+    padding: 0;
+    text-align: left;
     cursor: pointer;
+
+    &:enabled:hover {
+        border-bottom-color: transparent;
+        color: functions.palette(highlight);
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.5;
+    }
 }
 
-// [AVIRAM] Added to solve the static banner hiding the permalink locations - THIS WORKS!
-.anchorlink:target {  
-    display: block;
-    position: relative;
-    margin-top: -65px;
-    padding-top: 65px;
+.comments .anchorlink,
+.comments .js-form {
+    scroll-margin-top: var(--site-header-height);
 }
 
 //
