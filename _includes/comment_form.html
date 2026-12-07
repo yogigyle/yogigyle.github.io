@@ -21,6 +21,7 @@
   <div class="loader"></div>
 
   <section>
+    <p id="comment-reply-context" hidden></p>
     <div class="field">
       <label for="message"><h2>Add Comment</h2>
         <textarea class="text" name="fields[message]" id="message" placeholder="Your comment" required rows="4"></textarea>
@@ -48,20 +49,20 @@
       <!-- <li><p>&emsp;</p></li> [Aviram] Space to separate the reCAPTCHA and the buttons -->
       <li><input type="submit" value="Submit" class="special" id="comment-form-submit" disabled /></li>
       <!-- <li><input type="reset" value="Clear" /></li> [Aviram] no need for a clear button? -->
-      <li><a class="button" rel="nofollow" id="cancel-comment-reply-link" href="{{ page.url | relative_url }}#respond" style="display:none">Cancel Reply</a></li>
+      <li><button type="button" id="cancel-comment-reply-link" hidden>Cancel Reply</button></li>
     </ul>
   </section>
 </form>
 
 <!-- Modal pop-up after submitting a comment, from: https://github.com/eduardoboucas/popcorn/blob/gh-pages/_includes/modal.html-->
-<article class="modal">
+<dialog class="modal" aria-labelledby="comment-modal-title">
   <div style="padding:15px">
     <div>
-      <h3 class="modal-title js-modal-title"></h3> <!-- [Aviram] Modal title is given from JS function, see file "comments.js" -->
+      <h3 id="comment-modal-title" class="modal-title js-modal-title"></h3> <!-- [Aviram] Modal title is given from JS function, see file "comments.js" -->
     </div>
     <div class="modal-supporting-text js-modal-text"></div> <!-- [Aviram] Modal text is given from JS function, see file "comments.js" -->
     <div style="text-align:right">
-      <a class="button js-close-modal">Close</a>
+      <button type="button" class="js-close-modal" autofocus>Close</button>
     </div>
   </div>
-</article>
+</dialog>

@@ -18,3 +18,6 @@ Pages, run the following command.
 ```sh
 JEKYLL_ENV=production bundle exec jekyll build --config _config.yml
 ```
+
+Set `enableComments: false` in `_config.yml` to omit comments, the form, and
+the reCAPTCHA script from generated pages. Staticman is configured separately.

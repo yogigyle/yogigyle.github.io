@@ -42,7 +42,7 @@ layout: compress
 <!-- [Aviram] Comments section -->
 <section>
 	<div class="inner">
-		{% if page.comments == true %}
+		{% if page.comments == true and site.enableComments == true %}
 			{% include comments.html %}
 		{% endif %}
 	</div>

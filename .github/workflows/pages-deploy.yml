@@ -52,6 +52,7 @@ jobs:
           else
             test "$?" -eq 1
           fi
+          bundle exec ruby _scripts/validate_comments.rb _site
           git diff --exit-code -- Gemfile.lock
 
       - name: Upload site artifact
